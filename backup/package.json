@@ -1,0 +1,31 @@
+{
+  "name": "dlms-backup-docdb",
+  "version": "1.0.0",
+  "description": "Backup and restore utilities for DLMS DocumentDB + OpenSearch edition",
+  "main": "build/index.js",
+  "bin": {
+    "dlms-backup": "./build/cli.js",
+    "dlms-restore": "./build/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "backup":  "ts-node src/cli.ts backup",
+    "restore": "ts-node src/cli.ts restore",
+    "reindex": "ts-node src/cli.ts reindex",
+    "list":    "ts-node src/cli.ts list",
+    "clean":   "rm -rf build"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.600.0",
+    "@opensearch-project/opensearch": "^2.7.0",
+    "commander": "^12.1.0",
+    "mongodb": "^6.8.0",
+    "winston": "^3.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  },
+  "license": "MIT"
+}
